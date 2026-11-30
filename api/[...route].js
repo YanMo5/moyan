@@ -182,13 +182,9 @@ function albumWithCounts(data, album) {
 
 function readToolsSeed() {
     try {
-        return JSON.parse(fs.readFileSync(path.join(rootDir, 'src', 'data', 'tools.json'), 'utf8'));
+        return { tools: require('./tools-seed.js') };
     } catch (error) {
-        try {
-            return require('../src/data/tools.json');
-        } catch (fallbackError) {
-            return null;
-        }
+        return null;
     }
 }
 
