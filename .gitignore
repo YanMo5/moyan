@@ -89,3 +89,7 @@ docs/*.jpg
 docs/*.pre-merge.css
 docs/*.pre-upgrade.json
 docs/AUDIT-2026-11-25.md
+
+# Vercel local link/token
+.vercel/
+.vercel-token
