@@ -1,10 +1,10 @@
 # 不参与 Vercel 部署的内部文件
 .env
 .env.*
-data/
-server/
-tests/
-docs/
+/data/
+/server/
+/tests/
+/docs/
 说明.md
 部署.md
 debug.log
@@ -16,9 +16,9 @@ venv/
 __pycache__/
 
 # Local scratch / tooling not needed on Vercel
-_shots/
-_tmp/
-scripts/
+/_shots/
+/_tmp/
+/scripts/
 tmp*/
 pip-*/
 node_modules/
