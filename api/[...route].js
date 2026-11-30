@@ -323,14 +323,19 @@ function getDbPool() {
 
     if (!dbPool) {
         const parsedUrl = new URL(connectionString);
+        const sslmode = String(parsedUrl.searchParams.get('sslmode') || 'require').toLowerCase();
         if (!parsedUrl.searchParams.has('sslmode')) {
-            parsedUrl.searchParams.set('sslmode', 'verify-full');
+            parsedUrl.searchParams.set('sslmode', 'require');
             connectionString = parsedUrl.toString();
         }
-        
+        // Neon/Supabase/Vercel Postgres 通常使用公共 CA；require 模式不校验证书链，
+        // 只有显式 verify-full / verify-ca 才开启严格校验，避免默认配置直接连不上。
+        const ssl = sslmode === 'disable' ? false : { rejectUnauthorized: sslmode === 'verify-full' || sslmode === 'verify-ca' };
         dbPool = new Pool({
             connectionString,
-            ssl: { rejectUnauthorized: true }
+            ssl,
+            max: 3,
+            connectionTimeoutMillis: 10000
         });
     }
 
