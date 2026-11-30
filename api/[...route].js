@@ -34,6 +34,7 @@ const adminCredentialsFile = path.join(dataDir, 'admin-credentials.json');
 let memoryData = null;
 let memoryCredentials = null;
 let dataStorageMode = 'memory';
+let lastDbErrorCode = '';
 const loginFailures = new Map();
 let dbPool = null;
 let dbSchemaReady = false;
@@ -317,6 +318,7 @@ function getDbPool() {
         try {
             ({ Pool } = require('pg'));
         } catch (error) {
+            lastDbErrorCode = 'PG_REQUIRE_FAILED';
             return null;
         }
     }
@@ -535,6 +537,7 @@ async function loadData() {
             dataStorageMode = 'database';
             return dbData;
         } catch (error) {
+            lastDbErrorCode = String(error && (error.code || error.name || 'DB_ERROR')).slice(0, 80);
             // Fall back to file storage when database initialization fails.
         }
     }
@@ -1125,6 +1128,8 @@ module.exports = async function handler(req, res) {
             method,
             storage: dataStorageMode,
             database: Boolean(process.env.DATABASE_URL),
+            db_driver: Boolean(Pool),
+            db_error: lastDbErrorCode,
             mail: Boolean(mailer.getStatus && mailer.getStatus().configured),
             session_secret: Boolean(process.env.ADMIN_SESSION_SECRET),
             message: 'Cloud API is active. [v' + new Date().getTime() + ']'
