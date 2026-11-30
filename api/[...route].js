@@ -1118,6 +1118,10 @@ module.exports = async function handler(req, res) {
             mode: 'server-api',
             route: '/api',
             method,
+            storage: dataStorageMode,
+            database: Boolean(process.env.DATABASE_URL),
+            mail: Boolean(mailer.getStatus && mailer.getStatus().configured),
+            session_secret: Boolean(process.env.ADMIN_SESSION_SECRET),
             message: 'Cloud API is active. [v' + new Date().getTime() + ']'
         });
     }
