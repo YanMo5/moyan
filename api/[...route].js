@@ -27,7 +27,7 @@ const ARTICLE_COVER_MAX_BYTES = 240000;
 
 const rootDir = path.join(__dirname, '..');
 const dataDir = path.join(rootDir, 'data');
-const dataFile = path.join(dataDir, 'cloud-data.json');
+const dataFile = path.join(dataDir, 'cloud-data.json');
 const adminPasswordFile = path.join(dataDir, 'admin-password.txt');
 const adminCredentialsFile = path.join(dataDir, 'admin-credentials.json');
 
@@ -1131,6 +1131,7 @@ module.exports = async function handler(req, res) {
             db_driver: Boolean(Pool),
             db_error: lastDbErrorCode,
             mail: Boolean(mailer.getStatus && mailer.getStatus().configured),
+            nodemailer: Boolean(mailer.getStatus && mailer.getStatus().nodemailer),
             session_secret: Boolean(process.env.ADMIN_SESSION_SECRET),
             message: 'Cloud API is active. [v' + new Date().getTime() + ']'
         });

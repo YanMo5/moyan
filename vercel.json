@@ -3,7 +3,10 @@
   "functions": {
     "api/[...route].js": {
       "maxDuration": 10,
-      "includeFiles": "src/data/tools.json"
+      "includeFiles": [
+        "src/data/tools.json",
+        "node_modules/nodemailer/**"
+      ]
     },
     "api/check-links.js": {
       "maxDuration": 10
