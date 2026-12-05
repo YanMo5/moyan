@@ -3,6 +3,86 @@
   "note": "把音频文件放到 /assets/audio/ 目录，然后在这里登记：src 是相对站点根目录的路径（也可写 https 外链）。tracks 为空时音乐盒只提供内置「雨声」环境音。",
   "tracks": [
     {
+      "title": "爱有奇迹（第一次想抱着你不忍你伤心）",
+      "artist": "蒋坤炜",
+      "src": "/assets/audio/ai-you-qi-ji.mp3"
+    },
+    {
+      "title": "慌啥子嘛（合唱版）",
+      "artist": "赵本山 / 赵大牛 / 球球",
+      "src": "/assets/audio/huang-sha-zi-ma-hechang.mp3"
+    },
+    {
+      "title": "痴心不改",
+      "artist": "老板",
+      "src": "/assets/audio/chi-xin-bu-gai.mp3"
+    },
+    {
+      "title": "你懂得",
+      "artist": "零一九零贰",
+      "src": "/assets/audio/ni-dong-de.ogg"
+    },
+    {
+      "title": "七里香",
+      "artist": "周杰伦",
+      "src": "/assets/audio/qi-li-xiang.mp3"
+    },
+    {
+      "title": "祝你一路顺风 (Live)",
+      "artist": "任贤齐 / 陈楚生",
+      "src": "/assets/audio/zhu-ni-yi-lu-shun-feng-live.ogg"
+    },
+    {
+      "title": "写给黄淮 (Demo)",
+      "artist": "邵帅",
+      "src": "/assets/audio/xie-gei-huang-huai-demo.flac"
+    },
+    {
+      "title": "明明不甘心明明还在等",
+      "artist": "小倦",
+      "src": "/assets/audio/ming-ming-bu-gan-xin.ogg"
+    },
+    {
+      "title": "声音的隐喻",
+      "artist": "徐佳莹",
+      "src": "/assets/audio/sheng-yin-de-yin-yu.ogg"
+    },
+    {
+      "title": "慌啥子嘛（赵本山版）",
+      "artist": "赵本山",
+      "src": "/assets/audio/huang-sha-zi-ma-zhaobenshan.flac"
+    },
+    {
+      "title": "生如歌",
+      "artist": "周深",
+      "src": "/assets/audio/sheng-ru-ge.mp3"
+    },
+    {
+      "title": "白日梦醒",
+      "artist": "周太初",
+      "src": "/assets/audio/bai-ri-meng-xing.mp3"
+    },
+    {
+      "title": "巷口",
+      "artist": "梓渝",
+      "src": "/assets/audio/xiang-kou.ogg"
+    },
+    {
+      "title": "真的爱妳",
+      "artist": "BEYOND",
+      "src": "/assets/audio/zhen-de-ai-ni.ogg"
+    },
+    {
+      "title": "自由的你",
+      "artist": "G.E.M. 邓紫棋",
+      "src": "/assets/audio/zi-you-de-ni.ogg"
+    },
+    {
+      "title": "time machine (feat. aren park)",
+      "artist": "mj apanay / aren park",
+      "src": "/assets/audio/time-machine.mp3"
+    },
+    {
       "title": "Lumina Drift",
       "artist": "内置示例音轨",
       "src": "/assets/audio/demo-lumina-drift.wav"
